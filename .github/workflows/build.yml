@@ -1,12 +1,11 @@
 name: Build
 
 on:
+  # 仅推送 v 开头的 tag（如 v1.0.0）时构建并发布 Release，
+  # 日常提交与 PR 不触发，避免无谓的 CI 消耗
   push:
-    branches: [master]
-    # 推送 v 开头的 tag（如 v1.0.0）时除构建外还会创建 Release
     tags: ['v*']
-  pull_request:
-    branches: [master]
+  # 保留手动入口，便于在 Actions 页面按需触发构建（不会创建 Release）
   workflow_dispatch:
 
 # 同一分支的新提交会取消上一次未跑完的流水线

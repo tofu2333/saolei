@@ -79,7 +79,7 @@ flutter run -d windows   # 本地跑桌面
 
 ## 已知边界
 
-- CI 见 `.github/workflows/build.yml`：push/PR 到 `master` 时只做六平台构建（android / ios / macos / linux / windows / web），**不跑** `flutter analyze` 与 `flutter test`，产物以 artifact 形式保留 14 天。Flutter 版本锁定在 `env.FLUTTER_VERSION`（当前 3.44.6，与 `.metadata` 对齐），升级 Flutter 时同步改该变量；Android 需 JDK 17（AGP 9.0.1）、Linux 需 GTK 依赖，改动构建配置时一并核对。
+- CI 见 `.github/workflows/build.yml`：**仅推送 `v*` tag（如 `v1.0.0`）时触发**，做六平台构建（android / ios / macos / linux / windows / web）并自动创建 Release 上传六端产物；日常提交与 PR 不触发，`workflow_dispatch` 可手动跑构建但不发 Release。**不跑** `flutter analyze` 与 `flutter test`。Flutter 版本锁定在 `env.FLUTTER_VERSION`（当前 3.44.6，与 `.metadata` 对齐），升级 Flutter 时同步改该变量；Android 需 JDK 17（AGP 9.0.1）、Linux 需 GTK 依赖，改动构建配置时一并核对。
 - 无自定义 lint 规则（`analysis_options.yaml` 仅继承 `flutter_lints`）。
 - 提交信息沿用仓库既有风格：`feat:` / `fix:` 前缀 + 中文描述。
 - 新增 `lib/` 下文件时同步更新 `README.md` 的目录结构树。
